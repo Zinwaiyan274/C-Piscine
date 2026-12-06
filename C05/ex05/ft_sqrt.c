@@ -1,22 +1,18 @@
 int ft_sqrt(int nb)
 {
-    if (nb == 1 || nb == 0)
+    if (nb <= 0)
     {
-        return nb;
-    }
-    else if ()
-    {
-
+        return 0;
     }
     int anw;
-    anw = nb * 0.5;
+    anw = ft_recursive_power(nb, 2);
     return anw;
 }
 
-#include <stdio.h>
+// #include <stdio.h>
 
-int main(void)
-{
-    int result = ft_sqrt(9);
-    printf("%d", result);
-}
+// int main(void)
+// {
+//     int result = ft_sqrt(9);
+//     printf("%d", result);
+// }

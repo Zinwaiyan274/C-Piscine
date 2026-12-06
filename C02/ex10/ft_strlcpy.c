@@ -1,22 +1,23 @@
 unsigned int ft_strlcpy(char *dest, char *src, unsigned int size)
 {
-    unsigned index;
-    unsigned src_len;
+    unsigned int src_len;
+    unsigned int i;
 
-    index = 0;
+    i = 0;
     src_len = 0;
     while (src[src_len] != '\0')
     {
         src_len++;
     }
+
     if (size > 0)
     {
-        while (index < (size - 1) && src[index] != '\0')
+        while (src[i] != '\0' && i < (size - 1))
         {
-            dest[index] = src[index];
-            index++;
+            dest[i] = src[i];
+            i++;
         }
-        dest[index] = '\0';
-    }   
-    return  src_len;
+        dest[i] = '\0';
+    }
+    return src_len;
 }
