@@ -5,7 +5,7 @@ char *ft_strcpy(char *dest, char *src)
 
     i = 0;
     j = 0;
-    while (src[i])
+    while (src[i] != '\0')
     {
         dest[i] = src[j];
         i++;

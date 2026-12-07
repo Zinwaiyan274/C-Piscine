@@ -1,32 +1,39 @@
-char ft_strcapitalize(char *str)
+
+char    *ft_strcapitalize(char *str)
 {
-    int new_word;
     int i;
+    int new_word;
 
-    new_word = 0;
     i = 0;
-
+    new_word = 1;
     while (str[i] != '\0')
     {
-        if (!((str[i] >= 'a' && str[i] <= 'z')
-             (str[i] >= 'A' && str[i] <= 'Z')))
+        if (new_word)
         {
-            i++;
+            if (str[i] >= 'a' && str[i] <= 'z')
+                str[i] -= 32;
         }
-        else if ((str[i] >= 'a' && str[i] <= 'z')
-             (str[i] >= 'A' && str[i] <= 'Z'))
+        else
         {
-            if (new_word)
-            {
-                if (str[i] >= 'a' && str[i] <= 'z')
-                {
-                    str[i] -= 32;
-                    new_word = 0;
-                }
-                i++;
-            }
+            if (str[i] >= 'A' && str[i] <= 'Z')
+                str[i] += 32;
         }
+        if ((str[i] >= 'a' && str[i] <= 'z')
+            || (str[i] >= 'A' && str[i] <= 'Z')
+            || (str[i] >= '0' && str[i] <= '9'))
+            new_word = 0;
+        else
+            new_word = 1;
+        i++;
     }
-    return str;
-
+    return (str);
 }
+
+
+// #include <stdio.h>
+
+// int main()
+// {
+//     char str[] = "Hello WorLD! This is it. ";
+//    printf("%s", str); 
+// }

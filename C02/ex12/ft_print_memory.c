@@ -6,7 +6,7 @@ void	print_hex(unsigned long n, int digits)
 	char	c;
 
 	hex = "0123456789abcdef";
-	if (digits > 1)
+	if (digits >= 16)
 		print_hex(n / 16, digits - 1);
 	c = hex[n % 16];
 	write(1, &c, 1);
